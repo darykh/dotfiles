@@ -1,0 +1,36 @@
+#!/bin/sh
+
+set -eu
+
+wallpaper="${HOME}/.config/sway/themes/knight-wallpaper-blurred.jpg"
+
+if [ ! -r "$wallpaper" ]; then
+    printf 'swaylock: image introuvable ou illisible : %s\n' "$wallpaper" >&2
+    exit 1
+fi
+
+exec swaylock \
+    --daemonize \
+    --show-failed-attempts \
+    --image "$wallpaper" \
+    --scaling fill \
+    --font "Inconsolata" \
+    --font-size 20 \
+    --indicator-radius 90 \
+    --indicator-thickness 8 \
+    --inside-color 272e33cc \
+    --inside-clear-color 272e33cc \
+    --inside-ver-color 272e33cc \
+    --inside-wrong-color 272e33cc \
+    --ring-color a7c080ff \
+    --ring-clear-color dbbc7fff \
+    --ring-ver-color 7fbbb3ff \
+    --ring-wrong-color e67e80ff \
+    --key-hl-color dbbc7fff \
+    --bs-hl-color e67e80ff \
+    --text-color d3c6aaff \
+    --text-clear-color d3c6aaff \
+    --text-ver-color d3c6aaff \
+    --text-wrong-color d3c6aaff \
+    --separator-color 00000000 \
+    --line-color 00000000

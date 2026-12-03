@@ -1,0 +1,59 @@
+#!/bin/sh
+
+set -eu
+
+mode="${1:-area}"
+directory="${HOME}/Pictures/Screenshots"
+timestamp="$(date '+%Y-%m-%d_%H-%M-%S')"
+file="${directory}/screenshot_${timestamp}.png"
+
+mkdir -p "$directory"
+
+case "$mode" in
+    full)
+        grim "$file"
+        ;;
+
+    area)
+        geometry="$(slurp)" || exit 0
+        [ -n "$geometry" ] || exit 0
+
+        grim -g "$geometry" "$file"
+        ;;
+
+    window)
+        if ! command -v jq >/dev/null 2>&1; then
+            printf '%s\n' "Le mode window nécessite jq." >&2
+            exit 1
+        fi
+
+        geometry="$(
+            swaymsg -t get_tree -r |
+                jq -r '
+                    recurse(.nodes[]?, .floating_nodes[]?)
+                    | select(.focused == true)
+                    | "\(.rect.x),\(.rect.y) \(.rect.width)x\(.rect.height)"
+                '
+        )"
+
+        [ -n "$geometry" ] || {
+            printf '%s\n' "Impossible de déterminer la fenêtre active." >&2
+            exit 1
+        }
+
+        grim -g "$geometry" "$file"
+        ;;
+
+    *)
+        printf 'Usage: %s {full|area|window}\n' "$0" >&2
+        exit 2
+        ;;
+esac
+
+wl-copy < "$file"
+
+if command -v notify-send >/dev/null 2>&1; then
+    notify-send \
+        "Capture enregistrée" \
+        "$file"
+fi

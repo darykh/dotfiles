@@ -1,0 +1,227 @@
+/* 
+ * Waybar — Sway / FreeBSD — Everforest Hard Dark
+ */
+
+/* ── Palette Everforest Hard Dark ─────────────────────── */
+
+@define-color bg       #1e2326;
+@define-color panel    #272e33;
+@define-color panelAlt #2e383c;
+@define-color fg       #d3c6aa;
+@define-color muted    #859289;
+@define-color accent   #a7c080;
+@define-color blue     #7fbbb3;
+@define-color yellow   #dbbc7f;
+@define-color danger   #e67e80;
+
+/* ── Global ────────────────────────────────────────────── */
+
+* {
+  font-family: "Inconsolata", "Symbols Nerd Font Mono";
+  font-size: 14px;
+
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+}
+
+window#waybar {
+  background: alpha(@panelAlt, 0.92);
+  border: 0.06em solid alpha(@accent, 0.45);
+  border-radius: 0.7em;
+  color: @fg;
+}
+
+window#waybar.hidden {
+  opacity: 0.2;
+}
+
+.modules-left {
+  padding-left: 0.45em;
+}
+
+.modules-right {
+  padding-right: 0.35em;
+}
+
+/* ── Workspaces ────────────────────────────────────────── */
+
+#workspaces {
+  padding: 0 0.2em;
+}
+
+#workspaces button {
+  min-width: 1.8em;
+  min-height: 1.8em;
+
+  margin: 0 0.08em;
+  padding: 0 0.45em;
+
+  border-radius: 0.9em;
+
+  color: alpha(@fg, 0.55);
+  background: transparent;
+
+  font-weight: 600;
+
+  transition:
+    color 180ms ease,
+    background-color 180ms ease;
+}
+
+#workspaces button.focused {
+  color: @bg;
+  background: @accent;
+}
+
+#workspaces button.visible:not(.focused) {
+  color: @blue;
+  background: alpha(@blue, 0.10);
+}
+
+#workspaces button.persistent:not(.focused):not(.visible) {
+  color: alpha(@fg, 0.42);
+}
+
+#workspaces button.urgent {
+  color: @bg;
+  background: @danger;
+}
+
+#workspaces button:hover {
+  color: @fg;
+  background: alpha(@fg, 0.10);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* ── Window title ──────────────────────────────────────── */
+
+#window {
+  color: @fg;
+  font-weight: 600;
+  padding: 0 0.4em;
+}
+
+/* ── Audio ─────────────────────────────────────────────── */
+
+#wireplumber,
+#pulseaudio {
+  color: @fg;
+  padding: 0 0.4em;
+  border-radius: 0.7em;
+}
+
+#wireplumber.muted,
+#pulseaudio.muted {
+  color: @muted;
+}
+
+/* ── Network / Bluetooth ───────────────────────────────── */
+
+#network,
+#bluetooth {
+  color: @fg;
+  padding: 0 0.4em;
+  border-radius: 0.7em;
+}
+
+#network.disconnected,
+#bluetooth.disabled,
+#bluetooth.off {
+  color: @muted;
+}
+
+/* ── Battery ───────────────────────────────────────────── */
+
+#battery {
+  color: @fg;
+  padding: 0 0.35em;
+  border-radius: 0.7em;
+}
+
+#battery.warning:not(.charging) {
+  color: @yellow;
+}
+
+#battery.critical:not(.charging) {
+  color: @danger;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @accent;
+}
+
+/* ── Clock ─────────────────────────────────────────────── */
+
+#clock {
+  color: @fg;
+  font-weight: 700;
+  padding: 0 0.4em;
+  border-radius: 0.7em;
+}
+
+/* ── Tray ──────────────────────────────────────────────── */
+
+#tray-expander {
+  padding: 0 0.2em;
+}
+
+#tray {
+  padding: 0 0.35em;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background: alpha(@danger, 0.12);
+  border-radius: 0.3em;
+}
+
+#tray tray-expander {
+  padding: 0 0.2em;
+  margin: 0;
+  border: none;
+  background: transparent;
+}
+
+#tray tray-expander arrow {
+  color: @muted;
+  min-width: 1em;
+  min-height: 1em;
+}
+
+#tray tray-expander:hover arrow {
+  color: @fg;
+}
+
+/* ── Custom control center ─────────────────────────────── */
+
+#custom-controlcenter {
+  color: alpha(@fg, 0.84);
+  font-family: "Symbols Nerd Font Mono";
+  padding: 0 0.3em;
+  border-radius: 0.7em;
+  min-width: 1.4em;
+}
+
+/* ── Tooltips ──────────────────────────────────────────── */
+
+tooltip {
+  background: @panel;
+  border: 0.06em solid alpha(@accent, 0.35);
+  border-radius: 0.5em;
+}
+
+tooltip label {
+  color: @fg;
+  padding: 0.35em;
+}
+

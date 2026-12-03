@@ -1,0 +1,17 @@
+# Main Sway configuration
+#
+# All functional configuration lives in conf.d/.
+# The active visual theme is selected through themes/current.conf.
+
+include ~/.config/sway/config.d/00-variables.conf
+include ~/.config/sway/themes/everforest-hard-dark.conf
+include ~/.config/sway/config.d/10-inputs.conf
+include ~/.config/sway/config.d/20-outputs.conf
+include ~/.config/sway/config.d/30-appearance.conf
+include ~/.config/sway/config.d/40-layout.conf
+include ~/.config/sway/config.d/50-keybindings.conf
+#include ~/.config/sway/config.d/60-applications.conf
+#include ~/.config/sway/config.d/70-rules.conf
+#include ~/.config/sway/config.d/80-autostart.conf
+#include ~/.config/sway/config.d/90-idle.conf
+
